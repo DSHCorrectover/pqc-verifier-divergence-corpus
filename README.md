@@ -33,6 +33,21 @@ Correctover verifier-divergence-corpus 的 PQC 分线（v2.0-PQC 路线图第一
 3. 向量扩容队列：ctx 深度对拍 / prehash (HashML-DSA) / externalMu / 参数集全矩阵 / seed-vs-expanded sk 编码分歧（openssl PKCS#8 双字段结构已实测发现）
 4. 每次扩容：变异自证必须重跑且 PASS，否则该批向量不入库
 
+## 正式向量类别（v0.3）
+| 类别 | 例数 | 判定 |
+|---|---|---|
+| adversarial baseline (ML-DSA-44) | 16 | 双实现全一致 |
+| extended (65/87/SLH/ctx) | 16 | 双实现全一致 + noble 严格 FIPS 204 ctx 上限 |
+| mutation fuzz (确定性种子链) | 3000 | 0 分歧（EVP 层对碰） |
+| ASN.1 结构畸变 (SPKI/lenfield/unused-bits/truncate) | 450 | openssl 解析层 fail-closed 全防, 0 CRASH |
+| **empty-message-edge-case** | 专类 | **算法层安全（FIPS 204 允许空消息, noble accept, OpenSSL EVP accept）；但 openssl pkeyutl CLI 层 fatal：0 字节消息直接 "Could not allocate 0 bytes"，签名与验证均不可用——agent 系统经 shell 拼接 openssl CLI 签收据/授权时，空 payload 会产生静默失败。manifest 标注：算法层安全，运维层（CLI）存在 fatal 限制** |
+
+## 证伪底线与确定性
+- 每批向量变异自证必须 PASS（植入宽容 verifier 必须被抓），否则不入库
+- 签名确定化（fixed extraEntropy）→ `snapshot-vectors.mjs` 幂等重放逐字节一致（VECTORS.sha256 f2823254…）
+- C 探针 exit-code 严格映射（0=accept, 1=reject/error）——探针自身曾被 exit-code bug 污染判读，已修并入规矩：跨语言探针必须做「全拒绝 Mock 验证器」自检
+- 完整 POC 复现链：确定性种子（base key=sha256('base'+i), case rng=mulberry32(c*7919+13)）+ 字节快照 + 双哈希锁
+
 ## 复现
 ```bash
 npm i @noble/post-quantum @noble/hashes   # openssl>=3.5 需在 PATH

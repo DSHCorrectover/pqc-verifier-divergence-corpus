@@ -1,0 +1,1945 @@
+[
+ {
+  "op": "bitflip@274<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@559<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@944<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@250<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@764<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@25<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@607<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1272<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1151<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@408<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@646<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1088<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@453<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@260<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1119<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@570<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@155<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@876<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1048<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1113<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@876<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@735<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@656<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1215<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@976<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@49<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1088<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1098<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@472<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@416<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@53<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@887<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@599<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@6<<1",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "bitflip@758<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@329<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@184<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@472<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1038<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@757<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@616<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@686<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1277<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@895<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@773<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1312<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@862<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@743<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@940<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@169<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1063<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1175<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1217<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@246<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@435<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@626<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@440<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@151<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@6<<3",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "bitflip@1190<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@129<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@823<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@776<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@77<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1167<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1113<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@238<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@380<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@202<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@358<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@171<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@836<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@641<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@800<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@422<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1099<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@804<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1302<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1170<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1004<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@21<<2",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "bitflip@1183<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1140<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@937<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@582<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@415<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1136<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1314<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@919<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@231<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@155<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@343<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@782<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1146<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@982<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@900<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1013<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@302<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@382<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1073<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@402<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@489<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1006<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@92<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1286<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@432<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1252<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@621<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@351<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@845<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@721<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@142<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@958<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1264<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1236<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1241<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@469<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1296<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@447<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1198<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1137<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@378<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@695<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@220<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@605<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@863<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@34<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1155<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@501<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@763<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@819<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@151<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@22<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@263<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@682<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1199<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@268<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1051<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@755<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@522<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1233<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@355<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1207<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@810<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@270<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@52<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@65<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@493<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@285<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@354<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1299<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@992<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@420<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@773<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@986<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@157<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@440<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@729<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@918<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1123<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@477<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@762<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@519<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1274<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@50<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1166<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@511<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1196<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@497<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@720<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@945<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@592<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@164<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@647<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1330<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@361<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1074<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@969<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@432<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1304<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@533<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@94<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@134<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@942<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1318<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@331<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@884<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1039<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@468<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@635<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@319<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@58<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@381<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@788<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@673<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@906<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1003<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@59<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@692<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@48<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1112<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1333<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@797<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@952<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1054<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1043<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@773<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1056<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@894<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@381<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@651<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@401<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@835<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1201<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@172<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@551<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@754<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@462<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@467<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1177<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1130<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@857<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@629<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@24<<2",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@989<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@273<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1187<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@924<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@705<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1161<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@560<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@997<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@426<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@793<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@228<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@804<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1156<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1042<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1097<<4",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@51<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1113<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1217<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1298<<0",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@415<<1",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1319<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@348<<6",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@796<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@115<<7",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@427<<5",
+  "parse": "accept"
+ },
+ {
+  "op": "bitflip@1136<<3",
+  "parse": "accept"
+ },
+ {
+  "op": "lenfield[1]=112",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=155",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=84",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=245",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=181",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=101",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=184",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=64",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=47",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=227",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=166",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=232",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=180",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=115",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=234",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=39",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=87",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=179",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=62",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=217",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=89",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=219",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=202",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=125",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=195",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=95",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=3",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=224",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=21",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=203",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=15",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=167",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=57",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=245",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=15",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=129",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=38",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=49",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=233",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=104",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=86",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=109",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=121",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=150",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=157",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=242",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=131",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=68",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=244",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=70",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=81",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=105",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=245",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=45",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=77",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=131",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=181",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=71",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=107",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=139",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=19",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=89",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=235",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=144",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=253",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=65",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=214",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=62",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=100",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=217",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=202",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=255",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=45",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=87",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=196",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[0]=37",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=177",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[3]=147",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[2]=221",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "lenfield[1]=81",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "unusedbits-mut",
+  "parse": "reject",
+  "err": "Could not find private key of Public Key from s-mut.der"
+ },
+ {
+  "op": "truncate-811",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-862",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1077",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1027",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-15",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1152",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-640",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-189",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-103",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-221",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1206",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1141",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-246",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1265",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-487",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-871",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-691",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-488",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-528",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1154",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1169",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-488",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-357",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-612",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1145",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-530",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-901",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-217",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1090",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-875",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-777",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-985",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-606",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-114",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-697",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-990",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-655",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1211",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-369",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1186",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-850",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-657",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-710",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-766",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-380",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-764",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-98",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-205",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-930",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-493",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-21",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-523",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-942",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1115",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1195",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-1076",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-791",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-0",
+  "parse": "accept"
+ },
+ {
+  "op": "truncate-381",
+  "parse": "reject"
+ },
+ {
+  "op": "truncate-58",
+  "parse": "reject"
+ }
+]
