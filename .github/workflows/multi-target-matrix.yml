@@ -212,8 +212,9 @@ jobs:
                       String v;
                       try {
                           if (pk == null || pk.length != 1312) throw new IllegalArgumentException("pk");
-                          signer.init(false, new MLDSAPublicKeyParameters(pk, par));
-                          v = signer.verifySignature(msg, sig) ? "accept" : "reject";
+                          signer.init(false, new MLDSAPublicKeyParameters(par, pk));
+                          signer.update(msg, 0, msg.length);
+                          v = signer.verifySignature(sig) ? "accept" : "reject";
                       } catch (Exception e) { v = "throw"; }
                       out.println(idx + "\t" + v);
                   }
