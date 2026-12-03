@@ -19,7 +19,7 @@ for (let i=0;i<Math.ceil(total/250);i++) {
   const keys = ml_dsa44.keygen(Buffer.from(createHash('sha256').update('base'+i).digest()));
   const msgLen = [0,1,4,16,64,255,256,1024,4096,65536][i%10];
   const msg = Buffer.alloc(msgLen); if(msgLen) rng.call && msg.fill(0x42);
-  const sig = ml_dsa44.sign(msg, keys.secretKey);
+  const sig = ml_dsa44.sign(msg, keys.secretKey, {extraEntropy: Buffer.from(createHash('sha256').update('rnd-base'+i).digest())});
   bases.push({idx:i, pk:keys.publicKey, sk:keys.secretKey, msg, sig});
 }
 
