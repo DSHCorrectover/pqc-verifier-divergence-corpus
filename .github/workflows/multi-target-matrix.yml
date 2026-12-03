@@ -182,11 +182,11 @@ jobs:
           jq -r '.pks[] | [(.pkIdx|tostring), .pk] | @tsv' /tmp/mt-cases.json > /tmp/pks.tsv
           jq -r '.cases[] | [(.i|tostring), (.msg|tostring), (.sig|tostring), (.pk // ""), (.pkIdx|tostring)] | @tsv' /tmp/mt-cases.json > /tmp/cases.tsv
           cat > MtCheck.java << 'JEOF'
-          import org.bouncycastle.jce.provider.BouncyCastleProvider;
+          import org.bouncycastle.pqc.crypto.mldsa.MLDSASigner;
+          import org.bouncycastle.pqc.crypto.mldsa.MLDSAParameters;
+          import org.bouncycastle.pqc.crypto.mldsa.MLDSAPublicKeyParameters;
           import java.io.*;
           import java.nio.file.*;
-          import java.security.*;
-          import java.security.spec.X509EncodedKeySpec;
           import java.util.*;
           public class MtCheck {
               static byte[] hex(String s) {
@@ -196,25 +196,14 @@ jobs:
                   return o;
               }
               public static void main(String[] args) throws Exception {
-                  Security.addProvider(new BouncyCastleProvider());
-                  try {
-                      Class<?> c = Class.forName("org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider");
-                      Security.addProvider((java.security.Provider)c.getDeclaredConstructor().newInstance());
-                  } catch (Throwable ignored) { }
-                  String kfn = null; String svn = null;
-                  String[] cands = {"ML-DSA", "MLDSA", "DILITHIUM", "ML-DSA-44", "MLDSA44"};
-                  for (String n : cands) {
-                      try { KeyFactory.getInstance(n, "BC"); if (kfn == null) kfn = n; } catch (Exception e) { }
-                      try { Signature.getInstance(n, "BC"); if (svn == null) svn = n; } catch (Exception e) { }
-                  }
                   Map<Integer,byte[]> pks = new HashMap<>();
                   for (String ln : Files.readAllLines(Path.of("/tmp/pks.tsv"))) {
                       String[] f = ln.split("\t");
                       pks.put(Integer.parseInt(f[0]), hex(f[1]));
                   }
-                  // SPKI 头: SEQ(1325) { SEQ{OID ML-DSA-44, NULL}, BITSTRING(1312) }
-                  byte[] head = new byte[]{(byte)0x30,(byte)0x82,(byte)0x05,(byte)0x2d,(byte)0x30,(byte)0x05,(byte)0x06,(byte)0x03,(byte)0x2b,(byte)0x65,(byte)0x70,(byte)0x03,(byte)0x11,(byte)0x03,(byte)0x42,(byte)0x00};
+                  MLDSAParameters par = MLDSAParameters.ml_dsa_44;
                   PrintWriter out = new PrintWriter(new BufferedWriter(new FileWriter("/tmp/bc-verdicts.tsv")));
+                  MLDSASigner signer = new MLDSASigner();
                   for (String ln : Files.readAllLines(Path.of("/tmp/cases.tsv"))) {
                       String[] f = ln.split("\t", -1);
                       int idx = Integer.parseInt(f[0]);
@@ -222,13 +211,9 @@ jobs:
                       byte[] pk = f[3].isEmpty() ? pks.get(Integer.parseInt(f[4])) : hex(f[3]);
                       String v;
                       try {
-                          ByteArrayOutputStream bo = new ByteArrayOutputStream();
-                          bo.write(head); bo.write(pk);
-                          if (kfn == null || svn == null) { v = "throw"; out.println(idx + "\t" + v); continue; }
-                          PublicKey pub = KeyFactory.getInstance(kfn, "BC").generatePublic(new X509EncodedKeySpec(bo.toByteArray()));
-                          Signature sv = Signature.getInstance(svn, "BC");
-                          sv.initVerify(pub); sv.update(msg);
-                          v = sv.verify(sig) ? "accept" : "reject";
+                          if (pk == null || pk.length != 1312) throw new IllegalArgumentException("pk");
+                          signer.init(false, new MLDSAPublicKeyParameters(pk, par));
+                          v = signer.verifySignature(msg, sig) ? "accept" : "reject";
                       } catch (Exception e) { v = "throw"; }
                       out.println(idx + "\t" + v);
                   }
