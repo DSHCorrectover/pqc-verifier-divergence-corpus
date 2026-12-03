@@ -84,9 +84,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq cmake ninja-build
           git clone --depth 1 --branch 0.14.0 https://github.com/open-quantum-safe/liboqs.git /tmp/liboqs
-          cmake -S /tmp/liboqs -B /tmp/liboqs/build -GNinja -DOQS_BUILD_ONLY_LIB=ON -DOQS_ENABLE_KEMEM_DEFAULTS=OFF > /dev/null
-          cmake --build /tmp/liboqs/build -j4 > /dev/null
-          sudo cmake --install /tmp/liboqs/build > /dev/null
+          cmake -S /tmp/liboqs -B /tmp/liboqs/build -GNinja -DOQS_BUILD_ONLY_LIB=ON
+          cmake --build /tmp/liboqs/build -j4
+          sudo cmake --install /tmp/liboqs/build
+          sudo ldconfig
           cat > /tmp/lq_verify.c << 'VEOF'
           #include <stdio.h>
           #include <stdint.h>
@@ -103,7 +104,8 @@ jobs:
               return 0;
           }
           VEOF
-          gcc -O2 -o /tmp/lq_verify /tmp/lq_verify.c -loqs
+          gcc -O2 -o /tmp/lq_verify /tmp/lq_verify.c -L/usr/local/lib -loqs
+          export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
           python3 scripts/mt-check.py /tmp/mt-cases.json liboqs --binary /tmp/lq_verify
 
   rustcrypto:
@@ -174,55 +176,76 @@ jobs:
         with: { name: mt-cases, path: /tmp }
       - name: BouncyCastle ML-DSA compare
         run: |
-          BCV=$(curl -s https://central.sonatype.com/service/rest/v1/search/assets?maven.baseVersion=1.80 | grep -o '"path":"[^"]*bcprov-jdk18on-1.80.jar"' | head -1 || true)
           curl -sfL -o bcprov.jar https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.80/bcprov-jdk18on-1.80.jar
           curl -sfL -o bcutil.jar https://repo1.maven.org/maven2/org/bouncycastle/bcutil-jdk18on/1.80/bcutil-jdk18on-1.80.jar
+          # jq 预处理: pk 表 + cases 全转 TSV, Java 只做纯 verify 探针(免 JSON 解析)
+          jq -r '.pks[] | [(.pkIdx|tostring), .pk] | @tsv' /tmp/mt-cases.json > /tmp/pks.tsv
+          jq -r '.cases[] | [(.i|tostring), (.msg|tostring), (.sig|tostring), (.pk // ""), (.pkIdx|tostring)] | @tsv' /tmp/mt-cases.json > /tmp/cases.tsv
           cat > MtCheck.java << 'JEOF'
           import org.bouncycastle.jce.provider.BouncyCastleProvider;
           import java.io.*;
+          import java.nio.file.*;
           import java.security.*;
           import java.security.spec.X509EncodedKeySpec;
-          import java.nio.file.*;
           import java.util.*;
           public class MtCheck {
+              static byte[] hex(String s) {
+                  if (s.isEmpty()) return new byte[0];
+                  byte[] o = new byte[s.length()/2];
+                  for (int i=0;i<o.length;i++) o[i]=(byte)Integer.parseInt(s.substring(i*2,i*2+2),16);
+                  return o;
+              }
               public static void main(String[] args) throws Exception {
                   Security.addProvider(new BouncyCastleProvider());
-                  String raw = Files.readString(Path.of("/tmp/mt-cases.json"));
-                  // minimal JSON walking: pk table
-                  Map<Integer, byte[]> pkTable = new HashMap<>();
-                  java.util.regex.Matcher mp = java.util.regex.Pattern.compile("\"pkIdx\":(\d+),\"pk\":\"([0-9a-f]{2624})\"").matcher(raw);
-                  while (mp.find()) pkTable.put(Integer.parseInt(mp.group(1)), hex(mp.group(2)));
-                  java.util.regex.Matcher mc = java.util.regex.Pattern.compile("\"i\":(\d+),\"pkIdx\":(-?\d+),\"op\":\"[^\"]*\",\"msg\":\"([0-9a-f]*)\",\"sig\":\"([0-9a-f]*)\",?(\"pk\":\"([0-9a-f]+)\")?,?\"?(noble|openssl)?").matcher(raw);
-                  // simpler: parse case objects individually
-                  java.util.regex.Matcher mo = java.util.regex.Pattern.compile("\{\"i\":(\d+),\"pkIdx\":(-?\d+),\"op\":\"[^\"]*\",\"msg\":\"([0-9a-f]*)\",\"sig\":\"([0-9a-f]*)\"(,\"pk\":\"([0-9a-f]+)\")?(,\"noble\":\"([a-z-]+)\")?(,\"openssl\":\"([a-z-]+)\")?\}").matcher(raw);
-                  int acc=0, rej=0, thr=0; java.util.List<String> divs = new ArrayList<>();
-                  while (mo.find()) {
-                      int i = Integer.parseInt(mo.group(1));
-                      byte[] pk = mo.group(6) != null ? hex(mo.group(6)) : pkTable.get(Integer.parseInt(mo.group(2)));
-                      byte[] msg = hex(mo.group(3)), sig = hex(mo.group(4));
-                      String ref = mo.group(8) != null ? mo.group(8) : (mo.group(10) != null ? mo.group(10) : "");
+                  Map<Integer,byte[]> pks = new HashMap<>();
+                  for (String ln : Files.readAllLines(Path.of("/tmp/pks.tsv"))) {
+                      String[] f = ln.split("\t");
+                      pks.put(Integer.parseInt(f[0]), hex(f[1]));
+                  }
+                  // SPKI 头: SEQ(1325) { SEQ{OID ML-DSA-44, NULL}, BITSTRING(1312) }
+                  byte[] head = new byte[]{(byte)0x30,(byte)0x82,(byte)0x05,(byte)0x2d,(byte)0x30,(byte)0x05,(byte)0x06,(byte)0x03,(byte)0x2b,(byte)0x65,(byte)0x70,(byte)0x03,(byte)0x11,(byte)0x03,(byte)0x42,(byte)0x00};
+                  PrintWriter out = new PrintWriter(new BufferedWriter(new FileWriter("/tmp/bc-verdicts.tsv")));
+                  for (String ln : Files.readAllLines(Path.of("/tmp/cases.tsv"))) {
+                      String[] f = ln.split("\t", -1);
+                      int idx = Integer.parseInt(f[0]);
+                      byte[] msg = hex(f[1]), sig = hex(f[2]);
+                      byte[] pk = f[3].isEmpty() ? pks.get(Integer.parseInt(f[4])) : hex(f[3]);
                       String v;
                       try {
-                          // ML-DSA-44 SPKI: SEQUENCE { [0] SEQ{OID 2.16.840.1.101.3.4.3.17, NULL}, BITSTRING pk }
-                          byte[] head = new byte[]{(byte)0x30,(byte)0x82,(byte)0x05,(byte)0x2d,(byte)0x30,(byte)0x05,(byte)0x06,(byte)0x03,(byte)0x2b,(byte)0x65,(byte)0x70,(byte)0x03,(byte)0x11,(byte)0x03,(byte)0x42,(byte)0x00};
-                          ByteArrayOutputStream bo = new ByteArrayOutputStream(); bo.write(head); bo.write(pk);
-                          KeyFactory kf = KeyFactory.getInstance("ML-DSA", "BC");
-                          PublicKey pub = kf.generatePublic(new X509EncodedKeySpec(bo.toByteArray()));
+                          ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                          bo.write(head); bo.write(pk);
+                          PublicKey pub = KeyFactory.getInstance("ML-DSA", "BC").generatePublic(new X509EncodedKeySpec(bo.toByteArray()));
                           Signature sv = Signature.getInstance("ML-DSA", "BC");
                           sv.initVerify(pub); sv.update(msg);
                           v = sv.verify(sig) ? "accept" : "reject";
                       } catch (Exception e) { v = "throw"; }
-                      if (v.equals("accept")) acc++; else if (v.equals("reject")) rej++; else thr++;
-                      String sem = x -> x.equals("throw") || x.equals("pk-invalid") ? "reject" : x;
-                      String semv = sem.apply(v), semr = ref.isEmpty() ? "" : sem.apply(ref);
-                      if (!ref.isEmpty() && !semv.equals(semr)) divs.add("case " + i + " ref=" + ref + " bc=" + v);
+                      out.println(idx + "\t" + v);
                   }
-                  System.out.println("bouncycastle: accept=" + acc + " reject=" + rej + " throw=" + thr);
-                  System.out.println("BC SEMANTIC DIVERGES: " + divs.size());
-                  for (String d : divs) System.out.println(" " + d);
-                  if (!divs.isEmpty()) System.exit(1);
+                  out.close();
               }
-              static byte[] hex(String s) { byte[] o = new byte[s.length()/2]; for (int i=0;i<o.length;i++) o[i]=(byte)Integer.parseInt(s.substring(i*2,i*2+2),16); return o; }
           }
           JEOF
           javac MtCheck.java && java -cp .:bcprov.jar:bcutil.jar MtCheck
+          python3 - << 'PEOF'
+          import json, sys
+          d = json.load(open('/tmp/mt-cases.json'))
+          verd = {}
+          for ln in open('/tmp/bc-verdicts.tsv'):
+              i, v = ln.strip().split('\t')
+              verd[int(i)] = v
+          sem = lambda x: 'reject' if x in ('throw','pk-invalid') else x
+          divs = []
+          for c in d['cases']:
+              v = verd.get(c['i'])
+              if v is None: continue
+              ref = c.get('noble') or c.get('openssl')
+              if ref and sem(ref) != sem(v):
+                  divs.append((c['i'], c['op'], 'ref', ref, 'bouncycastle', v))
+          stat = {}
+          for v in verd.values(): stat[v] = stat.get(v,0)+1
+          print('bouncycastle:', stat)
+          print('BC SEMANTIC DIVERGES:', len(divs))
+          for x in divs[:10]: print(' ', x)
+          if divs: sys.exit(1)
+          print('ALL-DEFENSIVE ✓')
+          PEOF
