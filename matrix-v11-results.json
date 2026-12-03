@@ -1,0 +1,195 @@
+[
+ {
+  "id": "ML-DSA-65-interop",
+  "cat": "interop",
+  "desc": "noble sig+pk -> openssl",
+  "noble": {
+   "ok": "accept"
+  },
+  "openssl": {
+   "ok": "accept"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-65-flip0",
+  "cat": "tamper",
+  "desc": "ML-DSA-65 sig flip0",
+  "noble": {
+   "ok": "reject"
+  },
+  "openssl": {
+   "ok": "reject"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-65-trunc",
+  "cat": "tamper",
+  "desc": "ML-DSA-65 sig trunc",
+  "noble": {
+   "ok": "reject"
+  },
+  "openssl": {
+   "ok": "reject"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-65-flipEnd",
+  "cat": "tamper",
+  "desc": "ML-DSA-65 sig flipEnd",
+  "noble": {
+   "ok": "reject"
+  },
+  "openssl": {
+   "ok": "reject"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-87-interop",
+  "cat": "interop",
+  "desc": "noble sig+pk -> openssl",
+  "noble": {
+   "ok": "accept"
+  },
+  "openssl": {
+   "ok": "accept"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-87-flip0",
+  "cat": "tamper",
+  "desc": "ML-DSA-87 sig flip0",
+  "noble": {
+   "ok": "reject"
+  },
+  "openssl": {
+   "ok": "reject"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-87-trunc",
+  "cat": "tamper",
+  "desc": "ML-DSA-87 sig trunc",
+  "noble": {
+   "ok": "reject"
+  },
+  "openssl": {
+   "ok": "reject"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-87-flipEnd",
+  "cat": "tamper",
+  "desc": "ML-DSA-87 sig flipEnd",
+  "noble": {
+   "ok": "reject"
+  },
+  "openssl": {
+   "ok": "reject"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "SLH-DSA-SHA2-128s-interop",
+  "cat": "interop",
+  "desc": "noble sig+pk -> openssl",
+  "noble": {
+   "ok": "accept"
+  },
+  "openssl": {
+   "ok": "accept"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "SLH-DSA-SHA2-128s-flip0",
+  "cat": "tamper",
+  "desc": "SLH-DSA-SHA2-128s sig flip0",
+  "noble": {
+   "ok": "reject"
+  },
+  "openssl": {
+   "ok": "reject"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "SLH-DSA-SHA2-128s-trunc",
+  "cat": "tamper",
+  "desc": "SLH-DSA-SHA2-128s sig trunc",
+  "noble": {
+   "ok": "reject"
+  },
+  "openssl": {
+   "ok": "reject"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "SLH-DSA-SHA2-128s-flipEnd",
+  "cat": "tamper",
+  "desc": "SLH-DSA-SHA2-128s sig flipEnd",
+  "noble": {
+   "ok": "reject"
+  },
+  "openssl": {
+   "ok": "reject"
+  },
+  "DIVERGE": false
+ },
+ {
+  "id": "ctx-ctx-empty",
+  "cat": "ctx",
+  "desc": "noble ctx=0B",
+  "noble": {
+   "ok": "accept"
+  },
+  "openssl": {
+   "ok": "n/a(noble-internal)"
+  },
+  "DIVERGE": true
+ },
+ {
+  "id": "ctx-ctx-255",
+  "cat": "ctx",
+  "desc": "noble ctx=255B",
+  "noble": {
+   "ok": "accept"
+  },
+  "openssl": {
+   "ok": "n/a(noble-internal)"
+  },
+  "DIVERGE": true
+ },
+ {
+  "id": "ctx-ctx-256",
+  "cat": "ctx",
+  "desc": "noble ctx=256B",
+  "noble": {
+   "ok": "throw",
+   "err": "context should be 255 bytes or less"
+  },
+  "openssl": {
+   "ok": "n/a(noble-internal)"
+  },
+  "DIVERGE": true
+ },
+ {
+  "id": "ctx-ctx-ctrl",
+  "cat": "ctx",
+  "desc": "noble ctx=3B",
+  "noble": {
+   "ok": "accept"
+  },
+  "openssl": {
+   "ok": "n/a(noble-internal)"
+  },
+  "DIVERGE": true
+ }
+]

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "T1.1",
+  "cat": "baseline",
+  "desc": "untampered noble sig",
+  "noble": "accept",
+  "noble_err": "",
+  "openssl": "accept",
+  "DIVERGE": false
+ },
+ {
+  "id": "T1.2",
+  "cat": "baseline",
+  "desc": "1-byte msg tamper",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T1.3",
+  "cat": "baseline",
+  "desc": "msg 1-bit flip",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T2.1",
+  "cat": "sig-struct",
+  "desc": "truncated 2419",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T2.2",
+  "cat": "sig-struct",
+  "desc": "extended 2421",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T2.3",
+  "cat": "sig-struct",
+  "desc": "ctilde flip bit",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T2.4",
+  "cat": "sig-struct",
+  "desc": "z region flip",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T2.5",
+  "cat": "sig-struct",
+  "desc": "hint region flip",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T2.6",
+  "cat": "sig-struct",
+  "desc": "all-zero sig",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T2.7",
+  "cat": "sig-struct",
+  "desc": "all-ff sig",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T3.1",
+  "cat": "trivial",
+  "desc": "hint all-zero",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T4.1",
+  "cat": "key-struct",
+  "desc": "pk rho zero",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T4.2",
+  "cat": "key-struct",
+  "desc": "pk t1 zero",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T4.3",
+  "cat": "key-struct",
+  "desc": "wrong pk (fresh keypair)",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T5.1",
+  "cat": "msg-boundary",
+  "desc": "empty msg, sig for full msg",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "T5.2",
+  "cat": "msg-boundary",
+  "desc": "4MB msg",
+  "noble": "reject",
+  "noble_err": "",
+  "openssl": "reject",
+  "DIVERGE": false
+ }
+]

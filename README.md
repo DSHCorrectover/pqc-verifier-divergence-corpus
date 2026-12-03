@@ -1,0 +1,49 @@
+# PQC Verifier-Divergence Corpus（v0.1-probe）
+
+**全球第一份 PQC 签名「跨实现 fail-closed 一致性」基准探针 + 活数据监控线。**
+Correctover verifier-divergence-corpus 的 PQC 分线（v2.0-PQC 路线图第一步）。
+
+## 背景锚
+- 2026-12-02 八巨头（Amazon/Anthropic/Apple/Cloudflare/Google/Microsoft/OpenAI/Oracle）联合声明支持美国政府 NIST PQC 迁移指导意见
+- 2026-09 两篇 ML-DSA 实现层攻击论文（南京理工×Télécom Paris「When Module Lattice Leaks」：4 条功耗迹恢复 ML-DSA-87 私钥；吕贝克/MPI-SP/Fraunhofer）：**算法未破，实现层流血**——与 Ed25519 小阶签名接受分歧（our corpus v1.1, DOI 10.5281/zenodo.24618874）同一剧本
+- 我们的方法论平移：固定向量 + 幂等复现 + 跨实现对拍 + 变异自证
+
+## v0.1-probe 基线（OpenSSL 3.5.7 × @noble/post-quantum 0.x）
+| 算法 | 互操作(noble→openssl) | 互操作(openssl→noble) | 篡改畸变全拒 |
+|---|---|---|---|
+| ML-DSA-44 | PASS | PASS | 13/13 一致 |
+| ML-DSA-65 | PASS | PASS | 3/3 一致 |
+| ML-DSA-87 | PASS | PASS | 3/3 一致 |
+| SLH-DSA-SHA2-128s | PASS | PASS | 3/3 一致 |
+
+**诚实结论（全防如实报全防）**：本轮 32 例无分歧——两实现 fail-closed 行为完全一致。
+此基线的价值 = 首个跨实现一致性可重放基准：后续任何新实现（liboqs/Go/rust/HSM）接入时，
+本矩阵即是判定面；任何未来版本偏离本基线的 fail-open 行为将立即被活数据监控捕获。
+
+## 证伪底线（变异自证）
+`mutation-selftest.mjs` 向 harness 植入一个宽容 verifier（截断签名容忍漏洞）——
+矩阵必须抓到它（MUTATION CAUGHT）才准出膛。**harness 抓不到变异 = 测试是装饰品，禁发布。**
+
+## ctx 边界（noble 内部，openssl CLI 无 ctx 接口标 n/a）
+- 0/255B context: accept；**256B: throw**（严格 FIPS 204 上限）——API 层异常行为分歧监控点
+
+## 活数据机制（v0.2+ 路线）
+1. 监控飞轮每周幂等重放 `run-all.sh`——基线漂移即告警
+2. 实现扩容队列：liboqs(PQClean) / Go x/crypto / rustCrypto / HSM(FIPS 140-3 模块)
+3. 向量扩容队列：ctx 深度对拍 / prehash (HashML-DSA) / externalMu / 参数集全矩阵 / seed-vs-expanded sk 编码分歧（openssl PKCS#8 双字段结构已实测发现）
+4. 每次扩容：变异自证必须重跑且 PASS，否则该批向量不入库
+
+## 复现
+```bash
+npm i @noble/post-quantum @noble/hashes   # openssl>=3.5 需在 PATH
+./run-all.sh
+```
+预期：32 例 0 分歧 + MUTATION-SELFTEST PASS。
+
+## 纪律
+- 三锚引用：repo commit + Zenodo DOI（v0.2 注册）+ 向量锁 manifest.sha256
+- 禁 over-claim：v0.1-probe 是**一致性基线**不是「发现漏洞」；发现类声明只在动态复现升级后出膛（assertion-grade: A-structural ≤ A-dynamic ≤ A-poc）
+- 零 CVE 数字 / 零价格 / individual submission（若入 I-D）
+
+---
+Guigui Wang | Correctover — AI Reliability
