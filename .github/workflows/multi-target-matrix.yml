@@ -262,7 +262,7 @@ jobs:
       - name: build openHiTLS + compare
         run: |
           git clone -q --depth 1 https://github.com/openHiTLS/openhitls.git /tmp/openhitls
-          cmake -S /tmp/openhitls -B /tmp/openhitls/build -DCMAKE_BUILD_TYPE=Release > /dev/null
+          cmake -S /tmp/openhitls -B /tmp/openhitls/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS='-Wno-error' > /dev/null
           cmake --build /tmp/openhitls/build -j4 > /tmp/hitls-build.log 2>&1 || { tail -20 /tmp/hitls-build.log; exit 1; }
           sudo cmake --install /tmp/openhitls/build > /dev/null 2>&1 || true
           find /tmp/openhitls/build -name "*.a" -o -name "*.so" | head -5
@@ -315,11 +315,11 @@ jobs:
         with: { name: mt-cases, path: /tmp }
       - name: build Tongsuo + compare
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq perl
+          sudo apt-get update -qq && sudo apt-get install -y -qq perl libtext-template-perl
           git clone -q --depth 1 https://github.com/Tongsuo-Project/Tongsuo.git /tmp/tongsuo
-          cd /tmp/tongsuo && ./config --prefix=/usr/local/tongsuo > /dev/null
-          make -j4 > /tmp/ts-build.log 2>&1 || { tail -20 /tmp/ts-build.log; exit 1; }
-          make install_sw > /dev/null 2>&1
+          cd /tmp/tongsuo && ./config --prefix=/usr/local/tongsuo 2>&1 | tail -5
+          make -j4 > /tmp/ts-build.log 2>&1 || { tail -40 /tmp/ts-build.log; exit 1; }
+          make install_sw 2>&1 | tail -3
           cat > /tmp/ts_verify.c << 'VEOF'
           #include <stdio.h>
           #include <stdint.h>
