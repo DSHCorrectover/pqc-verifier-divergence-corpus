@@ -41,7 +41,10 @@ for c in d['cases']:
         pk = bytes.fromhex(c['pk']) if 'pk' in c and c.get('pk') else pk_table.get(c['pkIdx'])
         if pk is None: continue
         v = py_verify(sig, msg, pk)
-    elif target == 'pqclean':
+    else:
+        # 通用 binary target: pqclean / liboqs / 任何 argv=pkfile msgfile sigfile 的探针
+        if not binary:
+            raise SystemExit('binary mode requires --binary')
         os.makedirs('/tmp/mtbin', exist_ok=True)
         if 'pk' in c and c.get('pk'):
             pkf = f"/tmp/mtbin/pkx{c['i']}.bin"
@@ -53,8 +56,6 @@ for c in d['cases']:
             if not os.path.exists(pkf):
                 open(pkf, 'wb').write(pk_table[c['pkIdx']])
         v = bin_verify(sig, msg, pkf, c['i'])
-    else:
-        raise SystemExit('unknown target ' + target)
     stat[v] = stat.get(v, 0) + 1
     ref = c.get('noble') or c.get('openssl')
     if ref and sem(ref) != sem(v):
