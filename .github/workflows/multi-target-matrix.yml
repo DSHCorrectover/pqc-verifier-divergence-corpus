@@ -372,4 +372,4 @@ jobs:
       - name: compare
         run: |
           cat /tmp/go-out.txt
-          rg "GO SEMANTIC DIVERGES: 0" /tmp/go-out.txt
+          grep -q "GO SEMANTIC DIVERGES: 0" /tmp/go-out.txt
