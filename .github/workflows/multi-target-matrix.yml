@@ -314,7 +314,7 @@ jobs:
           HL=/tmp/openhitls/build
           gcc -O2 -o /tmp/hitls_verify /tmp/hitls_verify.c \
             -I/tmp/openhitls/include/crypto -I/tmp/openhitls/include/bsl \
-            $(find $HL -name "*.a" | head -4 | sed 's/^/-Wl,--whole-archive /;s/$/' | tr '\n' ' ') -Wl,--no-whole-archive -lpthread -ldl -lm
+            $(find $HL -name "*.a" | sed 's/^/-Wl,--whole-archive /;s/$/' | tr '\n' ' ') -Wl,--no-whole-archive -lpthread -ldl -lm
           export LD_LIBRARY_PATH=$(dirname $(find $HL -name "libhitls_crypto.so*" | head -1)):$LD_LIBRARY_PATH
           python3 $GITHUB_WORKSPACE/scripts/mt-check.py /tmp/mt-cases.json openhitls --binary /tmp/hitls_verify
 
