@@ -176,8 +176,8 @@ jobs:
         with: { name: mt-cases, path: /tmp }
       - name: BouncyCastle ML-DSA compare
         run: |
-          curl -sfL -o bcprov.jar https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.80/bcprov-jdk18on-1.80.jar
-          curl -sfL -o bcutil.jar https://repo1.maven.org/maven2/org/bouncycastle/bcutil-jdk18on/1.80/bcutil-jdk18on-1.80.jar
+          curl -sfL --retry 3 --retry-delay 2 -A "Mozilla/5.0" -o bcprov.jar https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.80/bcprov-jdk18on-1.80.jar || curl -sfL --retry 3 -o bcprov.jar https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.79/bcprov-jdk18on-1.79.jar
+          curl -sfL --retry 3 --retry-delay 2 -A "Mozilla/5.0" -o bcutil.jar https://repo1.maven.org/maven2/org/bouncycastle/bcutil-jdk18on/1.80/bcutil-jdk18on-1.80.jar || curl -sfL --retry 3 -o bcutil.jar https://repo1.maven.org/maven2/org/bouncycastle/bcutil-jdk18on/1.79/bcutil-jdk18on-1.79.jar
           # jq 预处理: pk 表 + cases 全转 TSV, Java 只做纯 verify 探针(免 JSON 解析)
           jq -r '.pks[] | [(.pkIdx|tostring), .pk] | @tsv' /tmp/mt-cases.json > /tmp/pks.tsv
           jq -r '.cases[] | [(.i|tostring), (.msg|tostring), (.sig|tostring), (.pk // ""), (.pkIdx|tostring)] | @tsv' /tmp/mt-cases.json > /tmp/cases.tsv
@@ -273,6 +273,7 @@ jobs:
           #include <stdlib.h>
           #include "crypt_algid.h"
           #include "crypt_eal_init.h"
+          #include "crypt_errno.h"
           #include "crypt_eal_pkey.h"
           static uint8_t buf_pk[2048], buf_msg[70000], buf_sig[5000];
           static size_t rd(const char *p, uint8_t *b, size_t cap) {
@@ -280,7 +281,7 @@ jobs:
               size_t n = fread(b, 1, cap, f); fclose(f); return n;
           }
           int main(int argc, char **argv) {
-              CRYPT_EAL_Init(CRYPT_EAL_INIT_GET_PROVIDER, "provider=default");
+              CRYPT_EAL_Init(0);
               size_t pklen = rd(argv[1], buf_pk, sizeof(buf_pk));
               size_t mlen = rd(argv[2], buf_msg, sizeof(buf_msg));
               size_t slen = rd(argv[3], buf_sig, sizeof(buf_sig));
