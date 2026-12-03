@@ -35,10 +35,10 @@ jobs:
       - name: build + compare
         run: |
           cd /tmp/PQClean/crypto_sign/ml-dsa-44/clean
-          cp ../../../common/fips202.h .
+          cp ../../../common/fips202.h ../../../common/randombytes.h ../../../common/sha2.h .
           gcc -O2 -I. -c *.c ../../../common/fips202.c
           printf '#include <stdint.h>\n#include <stddef.h>\nvoid PQCLEAN_randombytes(uint8_t *x, size_t len) { for (size_t i=0;i<len;i++) x[i]=0x42; }\n' > rb.c
-          gcc -O2 -c rb.c -o rb.o
+          gcc -O2 -I. -c rb.c -o rb.o
           cat > verify.c << 'VEOF'
           #include <stdio.h>
           #include <stdint.h>
