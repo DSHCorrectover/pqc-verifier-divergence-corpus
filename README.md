@@ -1,5 +1,7 @@
 # PQC Verifier-Divergence Corpus（v0.1-probe）
 
+[![Multi-Target Matrix](https://github.com/DSHCorrectover/pqc-verifier-divergence-corpus/actions/workflows/multi-target-matrix.yml/badge.svg)](https://github.com/DSHCorrectover/pqc-verifier-divergence-corpus/actions/workflows/multi-target-matrix.yml)
+
 **全球第一份 PQC 签名「跨实现 fail-closed 一致性」基准探针 + 活数据监控线。**
 Correctover verifier-divergence-corpus 的 PQC 分线（v2.0-PQC 路线图第一步）。
 
