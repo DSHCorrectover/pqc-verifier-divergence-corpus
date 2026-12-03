@@ -262,7 +262,7 @@ jobs:
       - name: build openHiTLS + compare
         run: |
           git clone -q --depth 1 https://github.com/openHiTLS/openhitls.git /tmp/openhitls
-          sed -i 's/ -Werror//g; s/-Werror=//g; s/ -Werror=/ /g' /tmp/openhitls/cmake/hitls_compile_options.cmake
+          sed -i -E 's/-Werror=[a-zA-Z-]+//g; s/ -Werror//g' /tmp/openhitls/cmake/hitls_compile_options.cmake
           cmake -S /tmp/openhitls -B /tmp/openhitls/build -DCMAKE_BUILD_TYPE=Release > /dev/null
           cmake --build /tmp/openhitls/build -j4 > /tmp/hitls-build.log 2>&1 || { tail -20 /tmp/hitls-build.log; exit 1; }
           sudo cmake --install /tmp/openhitls/build > /dev/null 2>&1 || true
