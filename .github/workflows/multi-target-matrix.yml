@@ -1,0 +1,72 @@
+name: multi-target-verify-matrix
+# 多靶验证矩阵: 同一确定性向量流 → 多实现对拍 → 分歧即 FAIL
+# 语义口径: accept/reject, throw/pk-invalid = API 层差异单列, 语义映射 throw→reject
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  noble-openssl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install @noble/post-quantum@0.7.1
+      - name: noble vs openssl (3000-case deterministic replay)
+        run: |
+          node multi-target-export.mjs 3000 > /tmp/export.log
+          cat /tmp/export.log
+          grep -q "noble-vs-openssl DIVERGE: 0" /tmp/export.log || { echo "::error::DIVERGE detected"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with: { name: mt-cases, path: /tmp/mt-cases.json }
+
+  pqclean:
+    runs-on: ubuntu-latest
+    needs: noble-openssl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: git clone --depth 1 https://github.com/PQClean/PQClean.git /tmp/PQClean
+      - uses: actions/download-artifact@v4
+        with: { name: mt-cases, path: /tmp }
+      - name: build + compare
+        run: |
+          cd /tmp/PQClean/crypto_sign/ml-dsa-44/clean
+          cp ../../../common/fips202.h .
+          gcc -O2 -I. -c *.c ../../../common/fips202.c
+          printf '#include <stdint.h>\n#include <stddef.h>\nvoid PQCLEAN_randombytes(uint8_t *x, size_t len) { for (size_t i=0;i<len;i++) x[i]=0x42; }\n' > rb.c
+          gcc -O2 -c rb.c -o rb.o
+          cat > verify.c << 'VEOF'
+          #include <stdio.h>
+          #include <stdint.h>
+          #include "api.h"
+          int main(int argc, char **argv) {
+              static uint8_t pk[PQCLEAN_MLDSA44_CLEAN_CRYPTO_PUBLICKEYBYTES];
+              static uint8_t msg[70000];
+              static uint8_t sig[PQCLEAN_MLDSA44_CLEAN_CRYPTO_BYTES + 512];
+              FILE *f = fopen(argv[1], "rb"); fread(pk, 1, sizeof(pk), f); fclose(f);
+              f = fopen(argv[2], "rb"); size_t mlen = fread(msg, 1, sizeof(msg), f); fclose(f);
+              f = fopen(argv[3], "rb"); size_t slen = fread(sig, 1, sizeof(sig), f); fclose(f);
+              int rc = PQCLEAN_MLDSA44_CLEAN_crypto_sign_verify(sig, slen, msg, mlen, pk);
+              printf("%s\n", rc == 0 ? "accept" : "reject");
+              return 0;
+          }
+          VEOF
+          gcc -O2 -I. -o /tmp/pqc44-verify verify.c $(ls *.o | grep -v '^rb\.o$') rb.o
+          cd $GITHUB_WORKSPACE
+          python3 scripts/mt-check.py /tmp/mt-cases.json pqclean --binary /tmp/pqc44-verify
+
+  dilithium-py:
+    runs-on: ubuntu-latest
+    needs: noble-openssl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install dilithium-py==1.5.1
+      - uses: actions/download-artifact@v4
+        with: { name: mt-cases, path: /tmp }
+      - run: python3 scripts/mt-check.py /tmp/mt-cases.json dilithium-py
