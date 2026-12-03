@@ -42,11 +42,14 @@ for c in d['cases']:
         if pk is None: continue
         v = py_verify(sig, msg, pk)
     elif target == 'pqclean':
+        os.makedirs('/tmp/mtbin', exist_ok=True)
         if 'pk' in c and c.get('pk'):
             pkf = f"/tmp/mtbin/pkx{c['i']}.bin"
             open(pkf, 'wb').write(bytes.fromhex(c['pk']))
         else:
             pkf = f"/tmp/mtbin/pk{c['pkIdx']}.bin"
+            if c['pkIdx'] not in pk_table:
+                continue
             if not os.path.exists(pkf):
                 open(pkf, 'wb').write(pk_table[c['pkIdx']])
         v = bin_verify(sig, msg, pkf, c['i'])
