@@ -249,3 +249,110 @@ jobs:
           if divs: sys.exit(1)
           print('ALL-DEFENSIVE ✓')
           PEOF
+
+  openhitls:
+    runs-on: ubuntu-latest
+    needs: noble-openssl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: mt-cases, path: /tmp }
+      - name: build openHiTLS + compare
+        run: |
+          git clone -q --depth 1 https://github.com/openHiTLS/openhitls.git /tmp/openhitls
+          cmake -S /tmp/openhitls -B /tmp/openhitls/build -DCMAKE_BUILD_TYPE=Release > /dev/null
+          cmake --build /tmp/openhitls/build -j4 > /tmp/hitls-build.log 2>&1 || { tail -20 /tmp/hitls-build.log; exit 1; }
+          sudo cmake --install /tmp/openhitls/build > /dev/null 2>&1 || true
+          find /tmp/openhitls/build -name "*.a" -o -name "*.so" | head -5
+          cat > /tmp/hitls_verify.c << 'VEOF'
+          #include <stdio.h>
+          #include <stdint.h>
+          #include <stdlib.h>
+          #include "crypt_algid.h"
+          #include "crypt_eal_init.h"
+          #include "crypt_eal_pkey.h"
+          static uint8_t buf_pk[2048], buf_msg[70000], buf_sig[5000];
+          static size_t rd(const char *p, uint8_t *b, size_t cap) {
+              FILE *f = fopen(p, "rb"); if (!f) return 0;
+              size_t n = fread(b, 1, cap, f); fclose(f); return n;
+          }
+          int main(int argc, char **argv) {
+              CRYPT_EAL_Init(CRYPT_EAL_INIT_GET_PROVIDER, "provider=default");
+              size_t pklen = rd(argv[1], buf_pk, sizeof(buf_pk));
+              size_t mlen = rd(argv[2], buf_msg, sizeof(buf_msg));
+              size_t slen = rd(argv[3], buf_sig, sizeof(buf_sig));
+              if (pklen != 1312) { printf("reject\n"); return 0; }
+              CRYPT_EAL_PkeyCtx *v = CRYPT_EAL_ProviderPkeyNewCtx(NULL, CRYPT_PKEY_ML_DSA, CRYPT_EAL_PKEY_SIGN_OPERATE, "provider=default");
+              if (!v) { printf("throw\n"); return 0; }
+              if (CRYPT_EAL_PkeySetParaById(v, CRYPT_MLDSA_TYPE_MLDSA_44) != CRYPT_SUCCESS) { printf("throw\n"); return 0; }
+              CRYPT_EAL_PkeyPub pub; memset(&pub, 0, sizeof(pub));
+              pub.id = CRYPT_PKEY_ML_DSA;
+              pub.key.mldsaPub.data = buf_pk;
+              pub.key.mldsaPub.len = (uint32_t)pklen;
+              if (CRYPT_EAL_PkeySetPub(v, &pub) != CRYPT_SUCCESS) { printf("throw\n"); return 0; }
+              int32_t rc = CRYPT_EAL_PkeyVerify(v, CRYPT_MD_SHA256, buf_msg, (uint32_t)mlen, buf_sig, (uint32_t)slen);
+              printf("%s\n", rc == CRYPT_SUCCESS ? "accept" : "reject");
+              return 0;
+          }
+          VEOF
+          HL=/tmp/openhitls/build
+          gcc -O2 -o /tmp/hitls_verify /tmp/hitls_verify.c \
+            -I/tmp/openhitls/include/crypto -I/tmp/openhitls/include/bsl \
+            $(find $HL -name "*.a" | head -4 | sed 's/^/-Wl,--whole-archive /;s/$/' | tr '\n' ' ') -Wl,--no-whole-archive -lpthread -ldl -lm
+          export LD_LIBRARY_PATH=$(dirname $(find $HL -name "libhitls_crypto.so*" | head -1)):$LD_LIBRARY_PATH
+          python3 scripts/mt-check.py /tmp/mt-cases.json openhitls --binary /tmp/hitls_verify
+
+  tongsuo:
+    runs-on: ubuntu-latest
+    needs: noble-openssl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: mt-cases, path: /tmp }
+      - name: build Tongsuo + compare
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq perl
+          git clone -q --depth 1 https://github.com/Tongsuo-Project/Tongsuo.git /tmp/tongsuo
+          cd /tmp/tongsuo && ./config --prefix=/usr/local/tongsuo > /dev/null
+          make -j4 > /tmp/ts-build.log 2>&1 || { tail -20 /tmp/ts-build.log; exit 1; }
+          make install_sw > /dev/null 2>&1
+          cat > /tmp/ts_verify.c << 'VEOF'
+          #include <stdio.h>
+          #include <stdint.h>
+          #include <string.h>
+          #include <openssl/evp.h>
+          #include <openssl/core_names.h>
+          #include <openssl/params.h>
+          static uint8_t buf_pk[2048], buf_msg[70000], buf_sig[5000];
+          static size_t rd(const char *p, uint8_t *b, size_t cap) {
+              FILE *f = fopen(p, "rb"); if (!f) return 0;
+              size_t n = fread(b, 1, cap, f); fclose(f); return n;
+          }
+          int main(int argc, char **argv) {
+              size_t pklen = rd(argv[1], buf_pk, sizeof(buf_pk));
+              size_t mlen = rd(argv[2], buf_msg, sizeof(buf_msg));
+              size_t slen = rd(argv[3], buf_sig, sizeof(buf_sig));
+              if (pklen != 1312) { printf("reject\n"); return 0; }
+              EVP_PKEY_CTX *pctx = EVP_PKEY_CTX_new_from_name(NULL, "ML-DSA-44", NULL);
+              if (!pctx) { printf("throw\n"); return 0; }
+              OSSL_PARAM params[2];
+              params[0] = OSSL_PARAM_construct_octet_string(OSSL_PKEY_PARAM_PUB_KEY, buf_pk, pklen);
+              params[1] = OSSL_PARAM_construct_end();
+              EVP_PKEY *pkey = NULL;
+              if (EVP_PKEY_fromdata_init(pctx) <= 0 || EVP_PKEY_fromdata(pctx, &pkey, EVP_PKEY_PUBLIC_KEY, params) <= 0 || !pkey) {
+                  printf("throw\n"); return 0;
+              }
+              EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
+              EVP_DigestVerifyInit(mdctx, NULL, NULL, NULL, pkey);
+              int rc = EVP_DigestVerify(mdctx, buf_sig, slen, buf_msg, mlen);
+              printf("%s\n", rc == 1 ? "accept" : "reject");
+              return 0;
+          }
+          VEOF
+          gcc -O2 -o /tmp/ts_verify /tmp/ts_verify.c -I/usr/local/tongsuo/include -L/usr/local/tongsuo/lib64 -lcrypto
+          export LD_LIBRARY_PATH=/usr/local/tongsuo/lib64:$LD_LIBRARY_PATH
+          python3 scripts/mt-check.py /tmp/mt-cases.json tongsuo --binary /tmp/ts_verify
