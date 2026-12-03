@@ -197,6 +197,16 @@ jobs:
               }
               public static void main(String[] args) throws Exception {
                   Security.addProvider(new BouncyCastleProvider());
+                  try {
+                      Class<?> c = Class.forName("org.bouncycastle.pqc.jcajce.provider.BouncyCastlePQCProvider");
+                      Security.addProvider((java.security.Provider)c.getDeclaredConstructor().newInstance());
+                  } catch (Throwable ignored) { }
+                  String kfn = null; String svn = null;
+                  String[] cands = {"ML-DSA", "MLDSA", "DILITHIUM", "ML-DSA-44", "MLDSA44"};
+                  for (String n : cands) {
+                      try { KeyFactory.getInstance(n, "BC"); if (kfn == null) kfn = n; } catch (Exception e) { }
+                      try { Signature.getInstance(n, "BC"); if (svn == null) svn = n; } catch (Exception e) { }
+                  }
                   Map<Integer,byte[]> pks = new HashMap<>();
                   for (String ln : Files.readAllLines(Path.of("/tmp/pks.tsv"))) {
                       String[] f = ln.split("\t");
@@ -214,8 +224,9 @@ jobs:
                       try {
                           ByteArrayOutputStream bo = new ByteArrayOutputStream();
                           bo.write(head); bo.write(pk);
-                          PublicKey pub = KeyFactory.getInstance("ML-DSA", "BC").generatePublic(new X509EncodedKeySpec(bo.toByteArray()));
-                          Signature sv = Signature.getInstance("ML-DSA", "BC");
+                          if (kfn == null || svn == null) { v = "throw"; out.println(idx + "\t" + v); continue; }
+                          PublicKey pub = KeyFactory.getInstance(kfn, "BC").generatePublic(new X509EncodedKeySpec(bo.toByteArray()));
+                          Signature sv = Signature.getInstance(svn, "BC");
                           sv.initVerify(pub); sv.update(msg);
                           v = sv.verify(sig) ? "accept" : "reject";
                       } catch (Exception e) { v = "throw"; }
@@ -271,6 +282,7 @@ jobs:
           #include <stdio.h>
           #include <stdint.h>
           #include <stdlib.h>
+          #include <string.h>
           #include "crypt_algid.h"
           #include "crypt_eal_init.h"
           #include "crypt_errno.h"
