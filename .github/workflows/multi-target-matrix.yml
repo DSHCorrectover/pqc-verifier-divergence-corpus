@@ -262,7 +262,8 @@ jobs:
       - name: build openHiTLS + compare
         run: |
           git clone -q --depth 1 https://github.com/openHiTLS/openhitls.git /tmp/openhitls
-          cmake -S /tmp/openhitls -B /tmp/openhitls/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS='-Wno-error' > /dev/null
+          sed -i 's/ -Werror//g; s/-Werror=//g; s/ -Werror=/ /g' /tmp/openhitls/cmake/hitls_compile_options.cmake
+          cmake -S /tmp/openhitls -B /tmp/openhitls/build -DCMAKE_BUILD_TYPE=Release > /dev/null
           cmake --build /tmp/openhitls/build -j4 > /tmp/hitls-build.log 2>&1 || { tail -20 /tmp/hitls-build.log; exit 1; }
           sudo cmake --install /tmp/openhitls/build > /dev/null 2>&1 || true
           find /tmp/openhitls/build -name "*.a" -o -name "*.so" | head -5
@@ -302,7 +303,7 @@ jobs:
             -I/tmp/openhitls/include/crypto -I/tmp/openhitls/include/bsl \
             $(find $HL -name "*.a" | head -4 | sed 's/^/-Wl,--whole-archive /;s/$/' | tr '\n' ' ') -Wl,--no-whole-archive -lpthread -ldl -lm
           export LD_LIBRARY_PATH=$(dirname $(find $HL -name "libhitls_crypto.so*" | head -1)):$LD_LIBRARY_PATH
-          python3 scripts/mt-check.py /tmp/mt-cases.json openhitls --binary /tmp/hitls_verify
+          python3 $GITHUB_WORKSPACE/scripts/mt-check.py /tmp/mt-cases.json openhitls --binary /tmp/hitls_verify
 
   tongsuo:
     runs-on: ubuntu-latest
@@ -319,7 +320,7 @@ jobs:
           git clone -q --depth 1 https://github.com/Tongsuo-Project/Tongsuo.git /tmp/tongsuo
           cd /tmp/tongsuo && ./config --prefix=/usr/local/tongsuo 2>&1 | tail -5
           make -j4 > /tmp/ts-build.log 2>&1 || { tail -40 /tmp/ts-build.log; exit 1; }
-          make install_sw 2>&1 | tail -3
+          sudo make install_sw 2>&1 | tail -3
           cat > /tmp/ts_verify.c << 'VEOF'
           #include <stdio.h>
           #include <stdint.h>
@@ -355,4 +356,4 @@ jobs:
           VEOF
           gcc -O2 -o /tmp/ts_verify /tmp/ts_verify.c -I/usr/local/tongsuo/include -L/usr/local/tongsuo/lib64 -lcrypto
           export LD_LIBRARY_PATH=/usr/local/tongsuo/lib64:$LD_LIBRARY_PATH
-          python3 scripts/mt-check.py /tmp/mt-cases.json tongsuo --binary /tmp/ts_verify
+          python3 $GITHUB_WORKSPACE/scripts/mt-check.py /tmp/mt-cases.json tongsuo --binary /tmp/ts_verify
