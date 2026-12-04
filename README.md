@@ -72,3 +72,14 @@ This corpus is cited as the post-quantum instantiation of the cross-implementati
 > **draft-correctover-ccs-11** — *Correctover Conformance Shape (CCS)* (individual submission; posted 2026-12-04), Section "Cross-Implementation Divergence Baselines": https://datatracker.ietf.org/doc/draft-correctover-ccs/
 
 Government data-asset registration anchor: Shanghai IP Administration, acceptance no. 202612030000009 (under examination).
+
+## v1.2 扩展（2026-12-04）：第三实现（Python cryptography 51.0.0）接入
+| 案例 | noble | OpenSSL 3.5.7 | cryptography 51 | 判定 |
+|---|---|---|---|---|
+| ML-DSA-44/65/87 互操作（noble 签 → 三家验） | accept | accept | accept | **三实现一致 fail-closed** |
+| ML-DSA 三算法 × 篡改（flip0/trunc/flipEnd） | reject | reject | reject | **9/9 一致全拒** |
+| SLH-DSA-SHA2-128s 互操作 | accept | accept | **throw（UnsupportedAlgorithm, OID 2.16.840.1.101.3.4.3.20）** | **支持矩阵缺口：cryptography 51 不解析 SLH-DSA SPKI** |
+| SLH-DSA 篡改 ×3 | reject | reject | throw（同上） | 同上 |
+
+**诚实结论**：ML-DSA 三实现 12/12 一致（0 分歧，全防如实报全防）；SLH-DSA 在 cryptography 51 为解析层不支持（部署可用性分歧记录在册——同一算法三家库可获性不同，这本身是迁移风险评估的输入）。
+**自证链**：本轮修掉两个我方 harness 缺陷（noble Uint8Array→toString('base64') 无效、v1.1 前置密钥未生成）后矩阵才为真——再现「先查自己再断言他人」纪律；mutation-selftest PASS（MUTATION CAUGHT）。

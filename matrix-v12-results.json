@@ -1,0 +1,114 @@
+[
+ {
+  "id": "ML-DSA-44-interop3",
+  "noble": "accept",
+  "openssl": "accept",
+  "python": "accept",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-44-flip0-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-44-trunc-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-44-flipEnd-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-65-interop3",
+  "noble": "accept",
+  "openssl": "accept",
+  "python": "accept",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-65-flip0-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-65-trunc-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-65-flipEnd-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-87-interop3",
+  "noble": "accept",
+  "openssl": "accept",
+  "python": "accept",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-87-flip0-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-87-trunc-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "ML-DSA-87-flipEnd-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "reject",
+  "DIVERGE": false
+ },
+ {
+  "id": "SLH-DSA-SHA2-128s-interop3",
+  "noble": "accept",
+  "openssl": "accept",
+  "python": "throw",
+  "DIVERGE": true
+ },
+ {
+  "id": "SLH-DSA-SHA2-128s-flip0-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "throw",
+  "DIVERGE": true
+ },
+ {
+  "id": "SLH-DSA-SHA2-128s-trunc-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "throw",
+  "DIVERGE": true
+ },
+ {
+  "id": "SLH-DSA-SHA2-128s-flipEnd-3way",
+  "noble": "reject",
+  "openssl": "reject",
+  "python": "throw",
+  "DIVERGE": true
+ }
+]
