@@ -1,26 +1,57 @@
 {
-  "finding_id": "OHTLS-MLDSA65-BIDIR-001",
-  "date": "2026-12-04",
-  "assertion_grade": "A-dynamic",
-  "algorithm": "ML-DSA-65 (FIPS 204)",
-  "openhitls_commit_built": "/tmp/ohtls-build from openHiTLS master 2026-12-04",
-  "fixtures": {
-    "private_key": "noble keygen(seed=sha256('base0')) — FIPS 204 sk, 4032 bytes; openHiTLS SetPrvKey accepts, GetPrvKey roundtrip byte-identical",
-    "message": "t-msg.bin ('hello-ccs-receipt-vector')",
-    "public_key": "SPKI v12-ML-DSA-65.spki.der (raw 1952B)"
+ "finding_id": "OHTLS-MLDSA65-BIDIR-001",
+ "date": "2026-12-04",
+ "assertion_grade": "A-dynamic",
+ "algorithm": "ML-DSA-65 (FIPS 204)",
+ "openhitls_commit_built": "/tmp/ohtls-build from openHiTLS master 2026-12-04",
+ "fixtures": {
+  "private_key": "noble keygen(seed=sha256('base0')) — FIPS 204 sk, 4032 bytes; openHiTLS SetPrvKey accepts, GetPrvKey roundtrip byte-identical",
+  "message": "t-msg.bin ('hello-ccs-receipt-vector')",
+  "public_key": "SPKI v12-ML-DSA-65.spki.der (raw 1952B)"
+ },
+ "observations": [
+  {
+   "vector": "noble det-sign(sig 3309B)",
+   "noble": "accept",
+   "openssl3.5.7": "accept",
+   "py-cryptography51": "accept",
+   "openhitls": "REJECT rc=0x01360006 VERIFY_FAIL"
   },
-  "observations": [
-    {"vector": "noble det-sign(sig 3309B)", "noble": "accept", "openssl3.5.7": "accept", "py-cryptography51": "accept", "openhitls": "REJECT rc=0x01360006 VERIFY_FAIL"},
-    {"vector": "openHiTLS det-sign(sig 3309B, deterministic flag)", "noble": "reject", "openssl3.5.7": "reject", "py-cryptography51": "reject(InvalidSignature)", "openhitls": "ACCEPT (self)"},
-    {"vector": "openssl CLI pkeyutl -sign (hedged, 3309B)", "openhitls": "REJECT"}
+  {
+   "vector": "openHiTLS det-sign(sig 3309B, deterministic flag)",
+   "noble": "reject",
+   "openssl3.5.7": "reject",
+   "py-cryptography51": "reject(InvalidSignature)",
+   "openhitls": "ACCEPT (self)"
+  },
+  {
+   "vector": "openssl CLI pkeyutl -sign (hedged, 3309B)",
+   "openhitls": "REJECT"
+  }
+ ],
+ "self_audit_chain": [
+  "harness argc off-by-one fixed before first verdict",
+  "sig base64 export bug (Uint8Array toString) fixed before first verdict",
+  "raw-vs-SPKI key handling verified (22B prefix strip)",
+  "private key interpretation ruled out: GetPrvKey roundtrip byte-identical",
+  "openHiTLS self-sign/self-verify closed loop PASS (rules out broken build)"
+ ],
+ "conclusion": "openHiTLS ML-DSA-65 signature encoding is bidirectionally incompatible with three independent FIPS 204 implementations (3:1 majority). Signature length matches (3309B); encoding content diverges.",
+ "reproducibility": "harness source + build commands + deterministic seed fixtures all public in this repo",
+ "update_20261204_c15f66b": {
+  "clean_rebuild": "c15f66b5 CMake Release static, Debian 13, gcc 14.2",
+  "harness_fixes": [
+   "probe missing CRYPT_EAL_RandInit (hedged failures were our bug, entropy source fine)",
+   "probe parameter-order bugs (noble verify(sig,msg,pk); py verify(signature,data))",
+   "stale fixtures regenerated from deterministic seed sha256(base0)"
   ],
-  "self_audit_chain": [
-    "harness argc off-by-one fixed before first verdict",
-    "sig base64 export bug (Uint8Array toString) fixed before first verdict",
-    "raw-vs-SPKI key handling verified (22B prefix strip)",
-    "private key interpretation ruled out: GetPrvKey roundtrip byte-identical",
-    "openHiTLS self-sign/self-verify closed loop PASS (rules out broken build)"
-  ],
-  "conclusion": "openHiTLS ML-DSA-65 signature encoding is bidirectionally incompatible with three independent FIPS 204 implementations (3:1 majority). Signature length matches (3309B); encoding content diverges.",
-  "reproducibility": "harness source + build commands + deterministic seed fixtures all public in this repo"
+  "verdict_matrix": {
+   "GenKey+det path": "openHiTLS/noble/OpenSSL/py all ACCEPT — fully interoperable",
+   "noble-det verified by openHiTLS": "REJECT 0x01360006",
+   "SetPrvKey(external 4032B sk)+det path": "openHiTLS self ACCEPT; noble/OpenSSL/py all REJECT",
+   "GetPubKey after SetPrvKey": "FAIL 0x01360007"
+  },
+  "isolated_finding": "divergence isolated to externally-imported expanded-key path; GenKey path interoperable (consistent with maintainer 100-key test)",
+  "assertion_grade": "A-dynamic (restored, precise)"
+ }
 }
