@@ -64,3 +64,11 @@ npm i @noble/post-quantum @noble/hashes   # openssl>=3.5 需在 PATH
 
 ---
 Guigui Wang | Correctover — AI Reliability
+
+## IETF normative citation
+
+This corpus is cited as the post-quantum instantiation of the cross-implementation divergence methodology in:
+
+> **draft-correctover-ccs-11** — *Correctover Conformance Shape (CCS)* (individual submission; posted 2026-12-04), Section "Cross-Implementation Divergence Baselines": https://datatracker.ietf.org/doc/draft-correctover-ccs/
+
+Government data-asset registration anchor: Shanghai IP Administration, acceptance no. 202612030000009 (under examination).
