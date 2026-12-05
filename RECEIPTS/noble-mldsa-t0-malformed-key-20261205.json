@@ -1,0 +1,70 @@
+{
+ "probes": [
+  {
+   "byteOffset": 0,
+   "verdict": "ACCEPT(malformed key signed)"
+  },
+  {
+   "byteOffset": 256,
+   "verdict": "REJECT(malformed key s1/s3 -4 outside of ETA range [-2, 2])"
+  },
+  {
+   "byteOffset": 512,
+   "verdict": "REJECT(malformed key s1/s3 -5 outside of ETA range [-2, 2])"
+  },
+  {
+   "byteOffset": 768,
+   "verdict": "REJECT(malformed key s1/s3 -5 outside of ETA range [-2, 2])"
+  },
+  {
+   "byteOffset": 1024,
+   "verdict": "ACCEPT(malformed key signed)"
+  },
+  {
+   "byteOffset": 1280,
+   "verdict": "ACCEPT(malformed key signed)"
+  },
+  {
+   "byteOffset": 1536,
+   "verdict": "ACCEPT(malformed key signed)"
+  },
+  {
+   "byteOffset": 1792,
+   "verdict": "ACCEPT(malformed key signed)"
+  },
+  {
+   "byteOffset": 2048,
+   "verdict": "ACCEPT(malformed key signed)"
+  },
+  {
+   "byteOffset": 2304,
+   "verdict": "ACCEPT(malformed key signed)"
+  }
+ ],
+ "conclusions": [],
+ "chain": {
+  "probe": "sk[2048]=0xFF (t0 region)",
+  "signatureProduced": true,
+  "verifyAgainstOriginalPk": true
+ },
+ "summary": {
+  "accepted": 7,
+  "rejected": 3,
+  "eta_checked_bytes": [
+   256,
+   512,
+   768
+  ],
+  "t0_or_unchecked": [
+   0,
+   1024,
+   1280,
+   1536,
+   1792,
+   2048,
+   2304
+  ]
+ },
+ "date": "2026-12-05T01:51:17.164Z",
+ "target": "@noble/post-quantum ml_dsa44"
+}

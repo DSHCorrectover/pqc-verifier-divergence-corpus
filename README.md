@@ -73,6 +73,15 @@ This corpus is cited as the post-quantum instantiation of the cross-implementati
 
 Government data-asset registration anchor: Shanghai IP Administration, acceptance no. 202612030000009 (under examination).
 
+## v0.2 扩展（2026-12-05）：畸形私钥行为分歧（noble t0 无校验，全链签名有效）
+
+**发现**：@noble/post-quantum 0.7.1 ml_dsa44 对 2560B 私钥的 10 个探针位（每 256B 置 0xFF）：
+- **3/10 REJECT**：s1/s2 段（byte@256/512/768）触发 ETA 范围校验（`malformed key s1/s3 outside of ETA range [-2,2]`，ml-dsa.js:255 ETACoder）——fail-closed ✓
+- **7/10 ACCEPT**：ρ/tr/t0 段（byte@0/1024..2304）无范围校验——**全链锚点：sk[2048]=0xFF（t0 段）→ sign 照常产出 → 签名对原始公钥 verify=true**（越界 t0 系数的畸形私钥产出完全有效、可分发的签名）
+- 对照（Quarkslab 2026 博客披露）：OpenSSL 3.5.x 检查私钥系数拒绝畸形输入、liboqs 不检查——**同族畸形私钥跨实现行为分歧，t0 检查为无人钉过的具体分歧点**（s1/s2 已由 Quarkslab 覆盖）
+- 诚实边界：FIPS 204 未强制要求 t0 解码校验（实现自由度）——本发现钉的是**跨实现不一致+签名链可用性**，不是「noble 违规」；畸形 t0 的实际危害面（签名有效性不受影响）如实标注
+- 收据：`RECEIPTS/noble-mldsa-t0-malformed-key-20261205.json`；幂等重放：`node receipts-noble-t0-replay.mjs`（重放守卫断言 accept-count=7 与 t0 全链锚，漂移即 fail）
+
 ## v1.2 扩展（2026-12-04）：第三实现（Python cryptography 51.0.0）接入
 | 案例 | noble | OpenSSL 3.5.7 | cryptography 51 | 判定 |
 |---|---|---|---|---|
