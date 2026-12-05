@@ -96,6 +96,22 @@ Government data-asset registration anchor: Shanghai IP Administration, acceptanc
 - 对照：liboqs（Quarkslab 披露 s1/s2 不检查；编译复现中，t0 行为待本仓实测回填）
 - 诚实边界：OpenSSL 的拒因是 seed 一致性而非 t0 系数合法性；FIPS 204 对 PKCS8 是否携带 seed 属编码选择——分歧真实、归因如实
 - 复现：`receipts-openssl-t0-20261205/`（三变体 pem + 手术脚本 + openssl 错误输出存证）；noble 侧 `receipts-noble-t0-replay.mjs`
+
+## v0.3.1（2026-12-05）：liboqs 接入——三家分歧矩阵满格
+
+**liboqs 0.18.0-dev（源码编译，OQS_ENABLE_SIG_ML_DSA=ON，本机实测）**：
+
+| 变体（2560B 展开布局） | OpenSSL 3.5.7 | @noble/post-quantum 0.7.1 | liboqs 0.18.0-dev |
+|---|---|---|---|
+| pristine | 导入+签名 OK | OK | OK（sign+verify=1） |
+| s1 畸形 @300=0xFF | REJECT（seed-consistency，ml_dsa_key.c:488） | REJECT（ETA range 校验） | **ACCEPT**（无任何检查；产出签名对原 pk verify=0=废签名） |
+| t0 畸形 @1500=0xFF | REJECT（seed-consistency） | **ACCEPT 且签名对原 pk verify=true（完全有效、可分发）** | ACCEPT（但 verify=0 无效签名） |
+
+**矩阵读法**（机制归因准确）：
+- **s1 锚**：2v1 分歧（OpenSSL/noble 拒 vs liboqs 收）——复现 Quarkslab 披露 ✓（本仓独立编译+实测）
+- **t0 锚**：2v1 分歧 + **noble 独有危害面**：noble 接受畸形 t0 且产出**对原公钥完全有效的签名**（可分发）；liboqs 同样接受但产出废签名（verify=0）——同「接受」不同后果，行为差异再深一层
+- 诚实边界：liboqs t0 签名无效的机制（sign 内部重导出路径）未深挖，如实标注「观测行为，归因未验」；noble t0 有效签名与 t0 不参与验证方程一致（数学可解释）
+- 探针源码：`receipts-liboqs-t0-20261205/mldsa_probe.c`（gcc -I build/include -L build/lib -loqs；输出逐行在案于本节）
 - 收据：`RECEIPTS/noble-mldsa-t0-malformed-key-20261205.json`；幂等重放：`node receipts-noble-t0-replay.mjs`（重放守卫断言 accept-count=7 与 t0 全链锚，漂移即 fail）
 
 ## v1.2 扩展（2026-12-04）：第三实现（Python cryptography 51.0.0）接入
