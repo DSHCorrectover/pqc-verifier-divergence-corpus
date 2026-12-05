@@ -81,6 +81,21 @@ Government data-asset registration anchor: Shanghai IP Administration, acceptanc
 - **勘误（2026-12-05 当轮，诚实铁律）**：初稿将 t0 行为定性为「跨实现分歧点」——**言过其实，撤回**。13bit 编码的 t0 全值域合法（0..8191 → [-4096,4095] 无非法编码），「不校验」不是缺陷而是无校验必要；ρ/K/tr 同为无约束字段。**7/10 ACCEPT 中仅 byte@0(ρ)/1024..2304(t0) 属天然合法**——noble 对可校验字段（s1/s2）的 fail-closed 行为实际完整。
 - 保留价值：①s1/s2 段 noble ETA 校验实测（3/10 REJECT，与 Quarkslab 的 OpenSSL 检查/liboqs 不检查构成三方对照，liboqs 侧待编译复现）②「无约束字段畸形字节仍产出完全有效签名」的全链可用性观察（sk[2048]→verify=true）——是观察不是分歧声明
 - **路径级验证教训**：行为实测全真，但「分歧」结论在未实测 OpenSSL/liboqs t0 行为前即写入=结论超前于证据（callgraph-gate 同型失误）。当轮撤回，OpenSSL 手术后按实测重写。
+
+## v0.3（2026-12-05）：OpenSSL 侧实测入阵——真分歧钉死（机制归因准确版）
+
+**OpenSSL 3.5.7 PKCS8 手术实测**（seed+expanded 双载结构，手术重打包 DER 后导入）：
+
+| 变体 | 字节位（2560B 展开布局） | OpenSSL 3.5.7 | @noble/post-quantum 0.7.1 |
+|---|---|---|---|
+| pristine 重打包 | — | 导入+签名 OK（手术自证） | keygen 管道绿 |
+| s1 畸形 @300=0xFF | s1 段 | **REJECT**（`explicit ML-DSA-44 private key does not match seed`，ml_dsa_key.c:488） | **REJECT**（ETA range throw） |
+| t0 畸形 @1500=0xFF | t0 段 | **REJECT**（同 seed-consistency 机制——t0 参与重导出比对） | **ACCEPT**（t0 13bit 全值域合法，且无 seed 可对照） |
+
+**分歧锚（机制归因准确）**：同族 t0 越界畸形私钥——OpenSSL 拒（fail-closed via seed-rederivation consistency check）vs noble 收（单载展开、无从对照）→ **同输入跨实现不同判决，真实分歧**。畸形私钥产出完全有效签名（verify vs original pk=true）→ 分歧的实际后果=「OpenSSL 视角无效的 key 在 noble 视角正常工作并可分发签名」。
+- 对照：liboqs（Quarkslab 披露 s1/s2 不检查；编译复现中，t0 行为待本仓实测回填）
+- 诚实边界：OpenSSL 的拒因是 seed 一致性而非 t0 系数合法性；FIPS 204 对 PKCS8 是否携带 seed 属编码选择——分歧真实、归因如实
+- 复现：`receipts-openssl-t0-20261205/`（三变体 pem + 手术脚本 + openssl 错误输出存证）；noble 侧 `receipts-noble-t0-replay.mjs`
 - 收据：`RECEIPTS/noble-mldsa-t0-malformed-key-20261205.json`；幂等重放：`node receipts-noble-t0-replay.mjs`（重放守卫断言 accept-count=7 与 t0 全链锚，漂移即 fail）
 
 ## v1.2 扩展（2026-12-04）：第三实现（Python cryptography 51.0.0）接入
